@@ -376,13 +376,14 @@ class MediaMetadata {
     );
     final iref = _wrapFullBox('iref', 0, 0, cdsc);
 
+    // 与单帧 HEVC 编码参数严格一致：BT.709 原色(1) / BT.709 传输特性(1) / BT.709 矩阵(1) / Full Range(0x80)
     final colr = _wrapAtom(
       'colr',
       Uint8List.fromList([
         ...'nclx'.codeUnits,
         0x00, 0x01,
         0x00, 0x01,
-        0x00, 0x06,
+        0x00, 0x01,
         0x80,
       ]),
     );

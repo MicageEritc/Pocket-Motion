@@ -1,7 +1,7 @@
 name: dji_live_gallery
 description: "Pocket Motion — DJI Osmo Pocket 3 实况照片导出工具（Apple 原生 HEIC+MOV & Google Motion Photo）"
 publish_to: 'none'
-version: 2.1.1+1
+version: 2.1.2+1
 
 environment:
   sdk: ^3.13.0

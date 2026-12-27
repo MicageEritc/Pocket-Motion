@@ -4,7 +4,7 @@
 
 **专为大疆 DJI Mimo 生态下的 Osmo Pocket 4P 打造的全平台实况照片（Live Photo / Motion Photo）与媒体无损导出工具**
 
-[![Version](https://img.shields.io/badge/Version-v2.1.1-0A84FF?style=flat-square)](#)
+[![Version](https://img.shields.io/badge/Version-v2.1.2-0A84FF?style=flat-square)](#)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-4A90E2?style=flat-square)](#)
 [![Flutter](https://img.shields.io/badge/Built%20with-Flutter%203.24-02569B?style=flat-square&logo=flutter)](#)
 [![Device](https://img.shields.io/badge/Tested%20on-Osmo%20Pocket%204P-FF9F0A?style=flat-square)](#)
@@ -37,7 +37,7 @@
 ## 核心特性
 
 - **Apple Live Photo 原生 `.HEIC + .MOV` 实况合成**
-  - 自动从原视频 `1.5s` 处抽取中间帧编码为单帧 `HEVC Main Profile (hvc1)`，由纯 Dart 引擎封装为符合 ISO/IEC 23008-12 标准的原生 `.HEIC` 静态封面（`<文件名>I.HEIC`），配合零重编码重封装的 `.MOV` 动态轨（`<文件名>I.MOV`）。
+  - 自动从原视频 `1.5s` 处抽取中间帧，精确将 Limited Range（`tv` 16–235）视频流转换为 Full Range（`pc` 0–255）`BT.709` 色彩空间并编码为单帧 `HEVC Main Profile (hvc1)`，由纯 Dart 引擎封装为符合 ISO/IEC 23008-12 标准的原生 `.HEIC` 静态封面（`<文件名>I.HEIC`），配合零重编码重封装的 `.MOV` 动态轨（`<文件名>I.MOV`），色彩、黑场与对比度与大疆 Mimo 导出一致，彻底消除静态封面泛灰泛白问题。
   - **支持 iPhone 相册滑动自动播放（Vitality）**：内置 `LivePhotoAuto` 与 `VitalityScore` 元数据及完整 Apple `MakerNote`（`ContentIdentifier`、`RunTime`、`AccelerationVector`、`PhotoIdentifier`、`MediaGroupUUID`），在 iPhone 相册左右滑动时即可自动丝滑播放动态效果，无需长按。
   - **支持 iPhone 相册「编辑」任意重选封面帧**：在 `.MOV` 中由纯 Dart 原生构建并注入 `com.apple.quicktime.still-image-time`（`mebx`）定时元数据轨道及 `tref -> cdsc` 关联引用，完美激活 iOS 系统相册底部的「设为主要照片」逐帧选封面滑块。
   - **完美兼容大疆 Mimo 二次编辑**：将 `still-image-time` 轨道时间锚点精准对齐至 `1.5s` 封面帧，通过大疆 Mimo 套滤镜或调色二次导出后封面不会跳回第 0 秒首帧，且二次导出后依然支持在 iPhone 相册中重选封面帧。
@@ -142,7 +142,7 @@ Pocket-Motion/
 │       └── tool_path.dart         # 跨平台内置工具路径解析器
 ├── macos/                         # macOS 原生工程配置与应用图标
 ├── windows/                       # Windows 原生工程配置、应用图标与版本资源
-└── pubspec.yaml                   # Flutter 依赖与版本配置 (v2.1.1)
+└── pubspec.yaml                   # Flutter 依赖与版本配置 (v2.1.2)
 ```
 
 ## 开源协议
